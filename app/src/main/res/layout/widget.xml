@@ -1,7 +1,8 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp" android:background="@drawable/bg">
-<TextView android:id="@+id/current" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="17sp"/>
-<TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#AFCEFF" android:textSize="12sp"/>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="8dp" android:background="@drawable/bg">
+<TextView android:id="@+id/current" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textColor="#FFFFFF" android:textSize="17sp"/>
+<TextView android:id="@+id/time" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textColor="#AFCEFF" android:textSize="12sp"/>
+<Chronometer android:id="@+id/countdown" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textColor="#AFCEFF" android:textSize="12sp" android:countDown="true" android:visibility="gone"/>
 <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressTint="#AFCEFF"/>
-<TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="13sp" android:paddingTop="5dp"/>
-<TextView android:id="@+id/buses" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#AFCEFF" android:textSize="12sp" android:paddingTop="5dp"/>
+<TextView android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textColor="#FFFFFF" android:textSize="13sp" android:paddingTop="5dp"/>
+<TextView android:id="@+id/buses" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="sans-serif" android:textColor="#AFCEFF" android:textSize="12sp" android:paddingTop="5dp"/>
 </LinearLayout>
