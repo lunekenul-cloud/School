@@ -1,0 +1,10 @@
+package pl.schoolflow;
+import android.app.*; import android.appwidget.*; import android.content.*; import android.widget.*; import java.time.*; import java.util.*;
+public class SchoolWidget extends AppWidgetProvider {
+ static String[] rows(Context c,String key){return c.getSharedPreferences("data",0).getString(key,"").split("\n");}
+ static int minute(String s){return LocalTime.parse(s.trim()).toSecondOfDay()/60;}
+ static String bus(Context c,String key,int now){int best=1440; String result="—"; for(String row:rows(c,key))try{String[] a=row.split(";"); int t=minute(a[0]);if(t>=now&&t<best){best=t;result=a[0]+" · "+a[1];}}catch(Exception ignored){}return result;}
+ public static void refresh(Context c){AppWidgetManager m=AppWidgetManager.getInstance(c); for(int id:m.getAppWidgetIds(new ComponentName(c,SchoolWidget.class)))render(c,m,id);}
+ public void onUpdate(Context c,AppWidgetManager m,int[] ids){for(int id:ids)render(c,m,id);}
+ static void render(Context c,AppWidgetManager m,int id){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);int now=LocalTime.now().toSecondOfDay()/60; String cur="Brak lekcji", time="", next="Następna: —";int progress=0,best=1440; for(String row:rows(c,"lessons"))try{String[] a=row.split(";");int start=minute(a[1]),end=minute(a[2]);if(now>=start&&now<end){cur=a[0]+" · "+a[3]+" · s. "+a[4];time=a[1]+"–"+a[2]+" · "+(end-now)+" min";progress=100*(now-start)/(end-start);}if(start>now&&start<best){best=start;next="Następna: "+a[0]+" · "+a[3]+" · s. "+a[4]+"\n"+a[1]+"–"+a[2];}}catch(Exception ignored){}v.setTextViewText(R.id.current,cur);v.setTextViewText(R.id.time,time);v.setTextViewText(R.id.next,next);v.setProgressBar(R.id.progress,100,progress,false);v.setTextViewText(R.id.buses,"PKP → PKS  "+bus(c,"out",now)+"\nPKS → PKP  "+bus(c,"back",now));v.setOnClickPendingIntent(R.id.root,PendingIntent.getActivity(c,0,new Intent(c,MainActivity.class),PendingIntent.FLAG_IMMUTABLE));m.updateAppWidget(id,v);}
+}
