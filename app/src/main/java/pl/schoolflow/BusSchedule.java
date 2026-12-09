@@ -67,6 +67,10 @@ final class BusSchedule {
     }
 
     String next(Direction direction, ZonedDateTime time) {
+        return next(direction, time, true);
+    }
+
+    String next(Direction direction, ZonedDateTime time, boolean showCountdown) {
         ZonedDateTime now = time.withZoneSameInstant(WARSAW).truncatedTo(ChronoUnit.MINUTES);
         LocalDate today = now.toLocalDate();
         for (int day = 0; day <= 7; day++) {
@@ -77,7 +81,7 @@ final class BusSchedule {
                         || (day == 0 && trip.departure.isBefore(now.toLocalTime()))) continue;
                 String prefix = day == 0 ? "" : DATE.format(date) + " ";
                 ZonedDateTime departure = date.atTime(trip.departure).atZone(WARSAW);
-                String countdown = day == 0
+                String countdown = showCountdown && day == 0
                         ? " · za " + Duration.between(now, departure).toMinutes() + " min" : "";
                 return prefix + trip.departure + " → " + trip.arrival + " · " + trip.line
                         + ("DA".equals(trip.busStationStop) ? " · D.A." : "") + countdown;

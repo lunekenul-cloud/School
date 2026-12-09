@@ -26,6 +26,10 @@ public final class BusScheduleTest {
             BusSchedule s = BusSchedule.read(reader);
             equal("07:43 → 07:49 · 1 · za 2 min", s.next(OUT, time("2026-12-08T07:41")));
             equal("07:43 → 07:49 · 1 · za 0 min", s.next(OUT, time("2026-12-08T07:43:30")));
+            equal("08:16 → 08:23 · 10", s.next(OUT, time("2026-12-08T08:16"), false));
+            equal("08:18 → 08:39 · 13", s.next(OUT, time("2026-12-08T08:17"), false));
+            equal("08:19 → 08:25 · 1", s.next(OUT, time("2026-12-08T08:19"), false));
+            equal("08:29 → 08:35 · 1", s.next(BACK, time("2026-12-08T08:18"), false));
             equal("08:18 → 08:39 · 13 · za 1 min", s.next(OUT, time("2026-12-08T08:17")));
             equal("08:19 → 08:25 · 1 · za 0 min", s.next(OUT, time("2026-12-08T08:19")));
             equal("05:02 → 05:08 · 0 · za 2 min", s.next(OUT, time("2026-12-08T05:00")));

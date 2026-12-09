@@ -3,6 +3,8 @@ package pl.schoolflow;
 import android.app.Activity;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -12,6 +14,8 @@ import android.widget.Toast;
 
 public class MainActivity extends Activity {
     private TextView buses;
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private final Runnable busRefresh = this::refreshBusesAndQueueNextMinute;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -64,7 +68,19 @@ public class MainActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
-        buses.setText(OlawaBuses.summary(this));
+        refreshBusesAndQueueNextMinute();
         SchoolWidget.refresh(this);
+    }
+
+    @Override protected void onPause() {
+        handler.removeCallbacks(busRefresh);
+        super.onPause();
+    }
+
+    private void refreshBusesAndQueueNextMinute() {
+        handler.removeCallbacks(busRefresh);
+        buses.setText(OlawaBuses.summary(this));
+        long millis = System.currentTimeMillis();
+        handler.postDelayed(busRefresh, 60_000L - Math.floorMod(millis, 60_000L));
     }
 }
